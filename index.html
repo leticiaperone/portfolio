@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letícia Perone · Coordenação de eventos</title>
+<meta name="description" content="Portfólio de Letícia Perone: coordenação de eventos de vendas, ativações e sistemas.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#2C1F4A; --deeper:#1F1636; --purple:#4C358C; --purple-2:#3A2A66;
+  --green:#5ADDB7; --white:#FFFFFF; --lav:#CDC8E1; --muted:#A79FC4;
+  --display:'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --body:'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--white);font-family:var(--body);font-size:18px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,90vw);margin:0 auto}
+.display{font-family:var(--display);text-transform:uppercase;line-height:.95;letter-spacing:.005em;font-weight:400}
+.green{color:var(--green)}
+.tag{display:inline-block;background:var(--purple);color:var(--white);padding:.05em .28em .02em}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--green)}
+section{position:relative}
+
+/* ---------- reveal animations ---------- */
+.rv{opacity:0;transform:translateY(46px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.slam{transform:scale(1.35);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.3,.4,1)}
+.rv.left{transform:translateX(-60px)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}.d5{transition-delay:.6s}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;transition:background .3s,padding .3s}
+.nav.solid{background:rgba(31,22,54,.88);backdrop-filter:blur(10px);padding:12px 5vw}
+.nav .brand{font-family:var(--display);font-size:24px;letter-spacing:.02em;text-decoration:none}
+.nav .brand span{color:var(--green)}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--green)}
+@media (max-width:820px){.nav ul{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:saturate(1.1)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(44,31,74,.96) 30%,rgba(44,31,74,.72) 62%,rgba(44,31,74,.55));z-index:1}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--deep));z-index:1}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(84px,13vw,200px);margin-top:40px}
+.hero h1 .l2{display:block;color:var(--green)}
+.hero .lead{font-size:clamp(18px,1.6vw,22px);max-width:540px;margin-top:26px;color:var(--lav)}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:999px;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{background:var(--green);color:var(--deep)}
+.btn.ghost{border:2px solid rgba(255,255,255,.5)}
+.btn.ghost:hover{border-color:var(--green);color:var(--green)}
+.btn svg{width:20px;height:20px}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.cred-holder{display:none}}
+
+/* credential */
+.cred-holder{position:relative;height:560px;display:flex;justify-content:center}
+.lanyard{position:absolute;top:-200px;width:14px;height:240px;background:var(--green);left:calc(50% - 7px)}
+.cred{position:absolute;top:30px;width:300px;background:#fff;color:var(--deep);border-radius:22px;padding:26px 0 30px;text-align:center;box-shadow:0 30px 60px rgba(10,5,25,.45);transform-origin:50% -40px;animation:drop 1.4s var(--ease) .2s both, swing 3.2s ease-in-out 1.6s 1 both}
+.cred .hole{width:70px;height:14px;border-radius:7px;background:var(--deep);margin:0 auto 22px}
+.cred .band{background:var(--green);font-family:var(--display);font-size:42px;padding:6px 0 4px;color:var(--deep)}
+.cred .photo{width:150px;height:150px;border-radius:50%;margin:26px auto 18px;background:#ECE9F5 center/cover;border:3px dashed #9A90BE;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#9A90BE;letter-spacing:.08em}
+.cred .name{font-weight:700;font-size:23px}
+.cred .role{font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--purple);margin-top:6px}
+.cred .city{font-size:13px;color:#8E86AD;margin-top:6px}
+@keyframes drop{0%{transform:translateY(-120vh) rotate(-8deg)}70%{transform:translateY(12px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes swing{0%{transform:rotate(0)}25%{transform:rotate(2.5deg)}55%{transform:rotate(-1.5deg)}80%{transform:rotate(.8deg)}100%{transform:rotate(0)}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--green);color:var(--deep);overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg) scale(1.02);margin:-10px 0 0;position:relative;z-index:3}
+.marquee .track{display:inline-block;animation:marq 22s linear infinite}
+.marquee span{font-family:var(--display);font-size:44px;text-transform:uppercase;margin:0 26px}
+.marquee span.dot{color:var(--purple)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- statement ---------- */
+.statement{padding:150px 0 120px;text-align:center}
+.statement .display{font-size:clamp(56px,9vw,150px)}
+.statement p{max-width:720px;margin:40px auto 0;color:var(--lav);font-size:20px}
+
+/* ---------- numbers ---------- */
+.numbers{padding:40px 0 140px}
+.numgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.num{position:relative;border-radius:24px;overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px}
+.num img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.num:hover img{transform:scale(1.06)}
+.num::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(44,31,74,.15),rgba(44,31,74,.92) 70%);z-index:1}
+.num > *:not(img){position:relative;z-index:2}
+.num .big{font-family:var(--display);font-size:clamp(80px,8vw,124px);line-height:.9;color:var(--green)}
+.num .lbl{font-family:var(--display);font-size:30px;text-transform:uppercase;line-height:1.05;margin-top:8px}
+@media (max-width:900px){.numgrid{grid-template-columns:1fr}.num{min-height:340px}}
+
+/* ---------- steps ---------- */
+.steps{padding:120px 0;background:var(--deeper)}
+.sec-title{font-size:clamp(54px,7vw,110px)}
+.steprow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:64px;position:relative}
+.steprow::before{content:"";position:absolute;left:0;right:0;top:34px;height:3px;background:repeating-linear-gradient(90deg,var(--purple) 0 12px,transparent 12px 22px)}
+.step .n{width:70px;height:70px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:30px;position:relative;z-index:1;transition:background .4s}
+.step.in .n{background:var(--green);color:var(--deep)}
+.step h3{font-family:var(--display);font-size:32px;text-transform:uppercase;margin-top:22px;line-height:1}
+.step p{color:var(--lav);font-size:15px;margin-top:8px}
+.step .ph{margin-top:18px;border-radius:14px;overflow:hidden;aspect-ratio:3/4}
+.step .ph img{width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){.steprow{grid-template-columns:1fr 1fr}.steprow::before{display:none}}
+
+/* ---------- system ---------- */
+.system{padding:140px 0}
+.system .head{text-align:center}
+.system .head .display{font-size:clamp(56px,8vw,130px)}
+.system .head .sub{font-family:var(--display);font-size:clamp(30px,3.6vw,54px);text-transform:uppercase;margin-top:12px}
+.portal-frame{margin:60px auto 0;width:min(1120px,92vw);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px rgba(10,5,25,.5);transform:perspective(1400px) rotateX(14deg) scale(.92);opacity:0;transition:transform 1.2s var(--ease),opacity .8s ease}
+.portal-frame.in{transform:none;opacity:1}
+.portal{position:relative;container-type:inline-size}
+.portal img{width:100%}
+.portal .v{position:absolute;line-height:1;font-family:'Montserrat',sans-serif;color:#111234}
+.portal .v.top{font-style:italic;font-weight:800;font-size:2.97cqw;top:28.1%}
+.portal .v.bot{font-weight:700;font-size:2.45cqw;top:76.1%;color:#1A202C}
+.portal .bar{position:absolute;left:24.91%;top:85.31%;width:68.72%;height:2.31%;background:#E5E9F0;border-radius:99px;overflow:hidden}
+.portal .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14B96C,#30D381);border-radius:99px}
+.portal .meta{position:absolute;top:89.3%;font-family:'Montserrat',sans-serif;font-size:1.04cqw;opacity:0;transition:opacity .4s}
+.portal .meta.l{left:25.2%;color:#5A6278;font-weight:700}
+.portal .meta.r{right:6.38%;color:#19AA5F;font-weight:700}
+.portal .meta.show{opacity:1}
+.fict{display:block;text-align:right;width:min(1120px,92vw);margin:12px auto 0;font-size:13px}
+.fict span{background:var(--purple);padding:4px 10px;font-weight:600}
+.syscards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.syscard{background:var(--purple-2);border-radius:20px;padding:32px;transition:transform .3s var(--ease),background .3s}
+.syscard:hover{transform:translateY(-6px);background:var(--purple)}
+.syscard .ic{width:52px;height:52px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:var(--deep);margin-bottom:22px}
+.syscard .ic svg{width:24px;height:24px}
+.syscard h3{font-family:var(--display);font-size:30px;text-transform:uppercase;line-height:1}
+.syscard p{color:var(--lav);margin-top:12px;font-size:16px}
+@media (max-width:900px){.syscards{grid-template-columns:1fr}}
+
+/* ---------- cases ---------- */
+.cases{padding:120px 0;background:var(--deeper)}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:90px}
+.case:nth-child(even) .case-media{order:2}
+.case .idx{font-family:var(--display);font-size:90px;color:var(--green);line-height:.9}
+.case h3{font-family:var(--display);font-size:clamp(40px,4vw,62px);text-transform:uppercase;line-height:1;margin-top:6px}
+.case .blk{margin-top:22px}
+.case .blk b{display:block;font-size:12px;letter-spacing:.22em;color:var(--green);text-transform:uppercase}
+.case .blk p{color:var(--lav);margin-top:4px}
+.case-media{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case-media .tile{border-radius:16px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.case-media .tile.wide{grid-column:span 2;aspect-ratio:16/9}
+.case-media img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.case-media .tile:hover img{transform:scale(1.07)}
+.ph-empty{width:100%;height:100%;border:2px dashed var(--muted);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;font-weight:600;padding:20px;background:rgba(255,255,255,.03)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{background:var(--purple);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600}
+@media (max-width:900px){.case{grid-template-columns:1fr}.case:nth-child(even) .case-media{order:0}}
+
+/* ---------- video ---------- */
+.vid{padding:140px 0;text-align:center}
+.vid .display{font-size:clamp(54px,7vw,110px)}
+.vid .player{margin:50px auto 0;width:min(1120px,92vw);border-radius:20px;overflow:hidden;box-shadow:0 40px 80px rgba(10,5,25,.5);position:relative;cursor:pointer}
+.vid video{width:100%}
+.vid .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(44,31,74,.35);transition:background .3s}
+.vid .play i{width:110px;height:110px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease);box-shadow:0 0 0 0 rgba(90,221,183,.6);animation:pulse 2s infinite}
+.vid .play svg{width:40px;height:40px;margin-left:6px;fill:var(--deep)}
+.vid .player:hover .play i{transform:scale(1.08)}
+.vid .player.playing .play{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,221,183,.55)}70%{box-shadow:0 0 0 28px rgba(90,221,183,0)}100%{box-shadow:0 0 0 0 rgba(90,221,183,0)}}
+
+/* ---------- tools ---------- */
+.tools{padding:40px 0 120px}
+.toolgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.tool{border:1px solid rgba(205,200,225,.2);border-radius:18px;padding:26px}
+.tool h4{font-family:var(--display);font-size:26px;text-transform:uppercase;color:var(--green)}
+.tool p{color:var(--lav);font-size:15px;margin-top:8px}
+@media (max-width:900px){.toolgrid{grid-template-columns:1fr 1fr}}
+
+/* ---------- contact ---------- */
+.contact{padding:150px 0 110px;background:var(--purple);overflow:hidden}
+.contact .display{font-size:clamp(80px,13vw,210px)}
+.contact .rows{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.contact .btn.ghost{border-color:rgba(255,255,255,.6)}
+.contact .btn.primary:hover{background:#fff}
+footer{background:var(--deeper);color:var(--muted);font-size:13px;padding:26px 0;text-align:center}
+
+/* ---------- floating whatsapp ---------- */
+.wa{position:fixed;right:22px;bottom:22px;z-index:50;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .25s var(--ease);animation:pop .6s var(--ease) 2.2s both}
+.wa:hover{transform:scale(1.1)}
+.wa svg{width:34px;height:34px;fill:#fff}
+.wa .tip{position:absolute;right:74px;white-space:nowrap;background:#fff;color:var(--deep);font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px;opacity:0;transform:translateX(8px);transition:.25s;pointer-events:none}
+.wa:hover .tip{opacity:1;transform:none}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.portal-frame{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#topo">LETÍCIA <span>PERONE</span></a>
+  <ul>
+    <li><a href="#numeros">Números</a></li>
+    <li><a href="#como">Como funciona</a></li>
+    <li><a href="#sistemas">Sistemas</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <video autoplay muted loop playsinline poster="assets/img/carros.jpg"><source src="assets/video/hero-loop.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv">All access · Bastidores</div>
+      <h1 class="display rv slam d1">Letícia<span class="l2">Perone</span></h1>
+      <p class="lead rv d2">Coordeno eventos de vendas do começo ao fim, e construo as ferramentas que fazem cada um deles funcionar.</p>
+      <div class="ctas rv d3">
+        <a class="btn primary" href="#video">Assistir ao vídeo</a>
+        <a class="btn ghost" href="#contato">Vamos conversar?</a>
+      </div>
+    </div>
+    <div class="cred-holder" aria-hidden="true">
+      <div class="lanyard"></div>
+      <div class="cred">
+        <div class="hole"></div>
+        <div class="band">ALL ACCESS</div>
+        <div class="photo" style="background-image:url(assets/img/foto.jpg);background-size:165%;background-position:52% 14%;border:0"></div>
+        <div class="name">Letícia Perone</div>
+        <div class="role">COORDENAÇÃO DE EVENTOS</div>
+        <div class="city">São Paulo · SP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Planejar</span><span class="dot">✦</span><span>Coordenar</span><span class="dot">✦</span><span>Entregar</span><span class="dot">✦</span><span>Medir</span><span class="dot">✦</span><span>Repetir</span><span class="dot">✦</span>
+  <span>Planejar</span><span class="dot">✦</span><span>Coordenar</span><span class="dot">✦</span><span>Entregar</span><span class="dot">✦</span><span>Medir</span><span class="dot">✦</span><span>Repetir</span><span class="dot">✦</span>
+</div></div>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="wrap">
+    <h2 class="display"><span class="rv" style="display:block">Por trás de cada</span><span class="rv slam d1 green" style="display:block;font-size:1.45em">evento</span><span class="rv d2" style="display:block">existe um <span class="tag">roteiro.</span></span></h2>
+    <p class="rv d3">Sou analista de ativações e eventos na Delmonico MKT. Planejo e coordeno eventos de vendas em concessionárias, da campanha que traz o cliente até o relatório que mostra o resultado, junto com as equipes de criação, mídia, prospecção e a equipe do dia do evento.</p>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" id="numeros">
+  <div class="wrap numgrid">
+    <div class="num rv"><img src="assets/img/carros.jpg" alt="Pátio cheio de carros em um evento" loading="lazy"><div class="big">+<span class="count" data-to="150">0</span></div><div class="lbl">carros vendidos<br>em 3 dias</div></div>
+    <div class="num rv d1"><img src="assets/img/negociacao.jpg" alt="Clientes negociando com vendedores" loading="lazy"><div class="big">+<span class="count" data-to="200">0</span></div><div class="lbl">visitas em loja<br>por ação</div></div>
+    <div class="num rv d2"><img src="assets/img/fachada.jpg" alt="Fachada de concessionária" loading="lazy"><div class="big">+<span class="count" data-to="30">0</span></div><div class="lbl">eventos em<br>várias marcas</div></div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps" id="como">
+  <div class="wrap">
+    <h2 class="display sec-title"><span class="rv" style="display:block">Como um evento</span><span class="rv slam d1 green" style="display:block">acontece</span></h2>
+    <div class="steprow">
+      <div class="step rv"><div class="n">01</div><h3>Captação</h3><p>10 dias de campanha trazendo interessados.</p><div class="ph"><img src="assets/img/bandeira.jpg" alt="Bandeira do evento" loading="lazy"></div></div>
+      <div class="step rv d1"><div class="n">02</div><h3>Ligações</h3><p>Cada lead recebe um contato da equipe.</p><div class="ph"><img src="assets/img/ligacoes.jpg" alt="Equipe atendendo" loading="lazy"></div></div>
+      <div class="step rv d2"><div class="n">03</div><h3>Agendamentos</h3><p>Visitas marcadas de quarta a sábado.</p><div class="ph"><img src="assets/img/clientes.jpg" alt="Clientes na loja" loading="lazy"></div></div>
+      <div class="step rv d3"><div class="n">04</div><h3>Evento</h3><p>Loja cheia, DJ e ranking de vendas ao vivo.</p><div class="ph"><img src="assets/img/dj.jpg" alt="DJ no evento" loading="lazy"></div></div>
+      <div class="step rv d4"><div class="n">05</div><h3>Relatório</h3><p>O funil inteiro entregue ao cliente.</p><div class="ph"><img src="assets/img/plaquinha.jpg" alt="Plaquinha de vendido sendo preenchida" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section class="system" id="sistemas">
+  <div class="wrap head">
+    <h2 class="display"><span class="rv" style="display:block">Não sou</span><span class="rv slam d1 green" style="display:block">programadora.</span></h2>
+    <div class="sub rv d2">Mas construí o sistema.</div>
+  </div>
+  <div class="portal-frame" id="portal">
+    <div class="portal">
+      <img src="assets/img/portal.png" alt="Painel do portal de eventos, com captação de leads e meta de vendas">
+      <span class="v top" style="left:24.31%" data-to="320">0</span>
+      <span class="v top" style="left:48.78%" data-to="84">0</span>
+      <span class="v top" style="left:73.24%" data-to="72">0</span>
+      <span class="v bot" style="left:25.87%">25</span>
+      <span class="v bot" style="left:49.07%" id="pv">0</span>
+      <span class="v bot" style="left:72.35%" id="pa">0</span>
+      <div class="bar"><i id="pbar"></i></div>
+      <span class="meta l" id="pm1">Meta batida!</span>
+      <span class="meta r" id="pm2">0% da meta</span>
+    </div>
+  </div>
+  <div class="fict"><span>dados fictícios</span></div>
+  <div class="wrap syscards">
+    <div class="syscard rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></div><h3>Portal do evento</h3><p>Leads, agendamentos e vendas de cada evento, com área do cliente e ranking de vendas ao vivo no telão.</p></div>
+    <div class="syscard rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Sistema de O.S.</h3><p>Financeiro, projetos e mídia na mesma base. Abrir um projeto já cria a tarefa da equipe com o briefing.</p></div>
+    <div class="syscard rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h3>Central de ligação</h3><p>Fila por operador, sem duplicidade, metas por dia e por evento e registro de cada contato.</p></div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="cases" id="cases">
+  <div class="wrap">
+    <h2 class="display sec-title rv">Cases</h2>
+
+    <div class="case">
+      <div class="rv left">
+        <div class="idx">01</div>
+        <h3>Eventos Acelera Mais Varejo</h3>
+        <div class="blk"><b>O desafio</b><p>Fazer concessionárias venderem muitos carros em poucos dias, com loja cheia e equipe engajada.</p></div>
+        <div class="blk"><b>O que eu fiz</b><p>Planejamento e coordenação de ponta a ponta: campanha, prospecção, estrutura do evento, ranking ao vivo, conversa com os vendedores e relatório final.</p></div>
+        <div class="blk"><b>O resultado</b><p>Mais de 150 veículos vendidos em 3 dias e mais de 200 visitas em loja por ação.</p></div>
+      </div>
+      <div class="case-media rv d1">
+        <div class="tile wide"><img src="assets/img/salao.jpg" alt="Loja cheia durante o evento" loading="lazy"></div>
+        <div class="tile"><img src="assets/img/balao.jpg" alt="Balão do evento" loading="lazy"></div>
+        <div class="tile"><img src="assets/img/baloes.jpg" alt="Balões nos carros" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-media rv">
+        <div class="tile wide"><img src="assets/img/promotoras.jpg" alt="Equipe de promotoras" loading="lazy"></div>
+        <div class="tile"><img src="assets/img/equipe.jpg" alt="Equipe no evento" loading="lazy"></div>
+        <div class="tile"><img src="assets/img/showroom.jpg" alt="Showroom preparado" loading="lazy"></div>
+      </div>
+      <div class="rv left d1">
+        <div class="idx">02</div>
+        <h3>Muitos eventos, um controle</h3>
+        <div class="blk"><b>O desafio</b><p>Coordenar vários eventos em paralelo sem perder prazo, custo ou qualidade.</p></div>
+        <div class="blk"><b>O que eu fiz</b><p>Uma planilha única com agenda e custos, briefing com prazo (20 dias antes, no máximo 15) e um responsável por projeto. Coordeno criação, mídia, prospecção e a equipe contratada do evento: recepção, DJ, telão e locutor.</p></div>
+        <div class="blk"><b>O resultado</b><p>Mais de 30 eventos entregues em concessionárias de várias marcas.</p></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="rv left">
+        <div class="idx">03</div>
+        <h3>Lançamentos online</h3>
+        <div class="blk"><p>Antes dos eventos presenciais, organizei lançamentos digitais para o público brasileiro e europeu. Em um dos projetos, cuidava de tudo sozinha.</p></div>
+        <div class="chips"><span>Lives e webinars</span><span>Moderação ao vivo</span><span>Páginas de venda</span><span>WhatsApp e e-mail</span><span>Área de membros</span><span>Métricas de venda</span></div>
+      </div>
+      <div class="case-media rv d1">
+        <div class="tile wide"><div class="ph-empty">Insira aqui um print de live ou de página de lançamento</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="vid" id="video">
+  <div class="wrap">
+    <h2 class="display rv">Bastidores <span class="green">em 37 segundos</span></h2>
+  </div>
+  <div class="player rv d1" id="player">
+    <video id="pvid" preload="metadata" poster="assets/img/video-poster.jpg" playsinline><source src="assets/video/portfolio.mp4" type="video/mp4"></video>
+    <div class="play"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools">
+  <div class="wrap">
+    <h2 class="display sec-title rv">Ferramentas</h2>
+    <div class="toolgrid">
+      <div class="tool rv"><h4>Eventos e projetos</h4><p>Cronograma, fornecedores, orçamento, ClickUp, Trello e Asana.</p></div>
+      <div class="tool rv d1"><h4>Sistemas</h4><p>WordPress, AppSheet, Apps Script, BotConversa, Make e Pluga.</p></div>
+      <div class="tool rv d2"><h4>Dados</h4><p>Excel e Google Sheets avançado e Power BI.</p></div>
+      <div class="tool rv d3"><h4>Apresentação</h4><p>PowerPoint, Photoshop, Illustrator e Canva. Italiano avançado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <h2 class="display"><span class="rv" style="display:block">Vamos</span><span class="rv slam d1 green" style="display:block">conversar?</span></h2>
+    <div class="rows rv d2">
+      <a class="btn primary" href="https://wa.me/5511918202684?text=Ol%C3%A1%2C%20Let%C3%ADcia!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn ghost" href="mailto:leticia.perone121@gmail.com">leticia.perone121@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/let%C3%ADcia-perone-barbosa" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+<footer>Letícia Perone Barbosa · São Paulo, SP</footer>
+
+<a class="wa" href="https://wa.me/5511918202684?text=Ol%C3%A1%2C%20Let%C3%ADcia!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <span class="tip">Fale comigo no WhatsApp</span>
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  function countUp(el, to, ms, fmt){
+    if (reduce){ el.textContent = fmt ? fmt(to) : to; return; }
+    const t0 = performance.now();
+    (function f(now){
+      const v = Math.round(to * ease((now - t0) / ms));
+      el.textContent = fmt ? fmt(v) : v;
+      if (now - t0 < ms) requestAnimationFrame(f);
+    })(t0);
+  }
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.querySelectorAll && e.target.querySelectorAll('.count').forEach(c => countUp(c, +c.dataset.to, 1600));
+  }), {threshold: .18});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // portal screen
+  const pf = document.getElementById('portal'); let done = false;
+  new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting || done) return; done = true; o.disconnect();
+    pf.classList.add('in');
+    setTimeout(() => {
+      pf.querySelectorAll('.v.top').forEach(c => countUp(c, +c.dataset.to, 1600));
+      const pv = document.getElementById('pv'), pa = document.getElementById('pa'), bar = document.getElementById('pbar'),
+            m1 = document.getElementById('pm1'), m2 = document.getElementById('pm2');
+      const t0 = performance.now(), ms = reduce ? 1 : 2000;
+      (function f(now){
+        const v = Math.round(31 * ease((now - t0) / ms));
+        pv.textContent = v; pa.textContent = Math.max(0, v - 25);
+        bar.style.width = Math.min(100, v / 25 * 100) + '%';
+        if (v >= 25){ m1.classList.add('show'); m2.classList.add('show'); m2.textContent = Math.round(v / 25 * 100) + '% da meta'; }
+        if (now - t0 < ms) requestAnimationFrame(f);
+      })(t0);
+    }, reduce ? 0 : 500);
+  }), {threshold: .35}).observe(pf);
+
+  // nav background
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive: true});
+
+  // video
+  const player = document.getElementById('player'), v = document.getElementById('pvid');
+  player.addEventListener('click', () => {
+    if (v.paused){ v.controls = true; v.play(); player.classList.add('playing'); }
+  });
+})();
+</script>
+</body>
+</html>
