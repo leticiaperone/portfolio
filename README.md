@@ -28,7 +28,6 @@ Em **Settings > Pages > Custom domain**, digite o domínio (por exemplo, `letici
 ## Ajustes rápidos no `index.html`
 
 - **Trocar a foto da credencial:** substitua o arquivo `assets/img/foto.jpg` por outra foto quadrada, com o mesmo nome.
-- **Print do case 03 (lançamentos online):** salve a imagem como `assets/img/lancamento.jpg`. Procure `<div class="ph-empty">Insira aqui um print de live ou de página de lançamento</div>` e troque por `<img src="assets/img/lancamento.jpg" alt="Lançamento online">`.
 - **WhatsApp:** o número está nos dois links `https://wa.me/5511918202684`. A mensagem pronta vem logo depois de `?text=`.
 
 ## Privacidade

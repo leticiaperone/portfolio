@@ -198,6 +198,14 @@ footer{background:var(--deeper);color:var(--muted);font-size:13px;padding:26px 0
 .wa:hover .tip{opacity:1;transform:none}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 
+.live{background:linear-gradient(135deg,var(--purple),var(--purple-2));display:flex}
+.live-in{padding:34px;display:flex;flex-direction:column;justify-content:space-between;width:100%}
+.live-badge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:#E5364B;color:#fff;font-weight:700;font-size:14px;letter-spacing:.14em;padding:7px 14px;border-radius:6px}
+.live-badge i{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.live-big{font-family:var(--display);text-transform:uppercase;font-size:clamp(48px,5vw,84px);line-height:.92}
+.live-langs{display:flex;flex-wrap:wrap;gap:8px}
+.live-langs span{border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.portal-frame{opacity:1!important;transform:none!important}
@@ -351,7 +359,11 @@ footer{background:var(--deeper);color:var(--muted);font-size:13px;padding:26px 0
         <div class="chips"><span>Lives e webinars</span><span>Moderação ao vivo</span><span>Páginas de venda</span><span>WhatsApp e e-mail</span><span>Área de membros</span><span>Métricas de venda</span></div>
       </div>
       <div class="case-media rv d1">
-        <div class="tile wide"><div class="ph-empty">Insira aqui um print de live ou de página de lançamento</div></div>
+        <div class="tile wide live"><div class="live-in">
+          <div class="live-badge"><i></i>AO VIVO</div>
+          <div class="live-big">Lives e<br><span class="green">webinars</span></div>
+          <div class="live-langs"><span>Português</span><span>Italiano</span><span>Brasil e Europa</span></div>
+        </div></div>
       </div>
     </div>
 
